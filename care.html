@@ -284,6 +284,7 @@ textarea{resize:vertical;line-height:1.6;}
 .self-opt-wrap{display:flex;flex-wrap:wrap;gap:10px;}
 .self-opt-btn{padding:14px 22px;font-size:15px;min-height:50px;border:1.5px solid var(--border2);border-radius:4px;background:var(--surface);color:var(--text);cursor:pointer;font-family:inherit;transition:all 0.15s;}
 .self-opt-btn:hover{border-color:var(--section-self);}
+.self-opt-dk{border-style:dashed;color:var(--muted);}
 .self-opt-btn.sel{border-color:var(--section-self);background:var(--section-self-bg);color:var(--section-self);font-weight:500;}
 
 /* ── 바디케어 흐름 안내 (오늘의 프로그램에서 「바디」 고르면 펼쳐집니다) ── */
@@ -1271,7 +1272,7 @@ let visualScores = {};
 const DATA = {
   genders: ["여성","남성","기타"],
   ages: ["19세 미만","19-24세","25-29세","30-34세","35-39세","40-44세","45-49세","50-54세","55세 이상"],
-  clientSkintype: ["지성 (피지 과다, 번들거림)","건성 (각질, 당김, 거친 피부)","복합성 (T존 지성, 볼 건성)","민감성 (홍조, 자극)","정상 (밸런스 양호)"],
+  clientSkintype: ["지성 (피지 과다, 번들거림)","건성 (각질, 당김, 거친 피부)","복합성 (T존 지성, 볼 건성)","민감성 (홍조, 자극)","정상 (밸런스 양호)","잘 모르겠어요"],
   clientConcerns: ["여드름/트러블","막힌 모공/블랙헤드","칙칙하고 고르지 못한 톤","색소침착/다크스팟","홍조/자극","잔주름/노화","탄력 부족","건조함/수분 부족"],
   clientGoals: ["즉각적인 진정 효과","수분 충전 및 보습","탄력 개선","톤 업 (밝고 고른 피부)","트러블 완화","노화 방지"],
   tpSkintype: ["지성","건성","복합성","민감성","정상/중성","건성+민감","지성+민감","탈수성 지성"],
@@ -1295,7 +1296,7 @@ const T = {
     ageOpts:["19세 미만","19-24세","25-29세","30-34세","35-39세","40-44세","45-49세","50-54세","55세 이상"],
     genderOpts:["여성","남성","기타"],
     s2_title:"본인이 생각하는 피부 타입", s2_sub:"가장 비슷한 하나를 선택해 주세요",
-    skintypeOpts:["지성 (피지 과다, 번들거림)","건성 (각질, 당김, 거친 피부)","복합성 (T존 지성, 볼 건성)","민감성 (홍조, 자극)","정상 (밸런스 양호)"],
+    skintypeOpts:["지성 (피지 과다, 번들거림)","건성 (각질, 당김, 거친 피부)","복합성 (T존 지성, 볼 건성)","민감성 (홍조, 자극)","정상 (밸런스 양호)","잘 모르겠어요"],
     s3_title:"주요 피부 고민", s3_sub:"해당하는 것을 모두 선택해 주세요",
     concernOpts:["여드름/트러블","막힌 모공/블랙헤드","칙칙하고 고르지 못한 톤","색소침착/다크스팟","홍조/자극","잔주름/노화","탄력 부족","건조함/수분 부족"],
     s4_title:"가장 원하는 결과", s4_sub:"해당하는 것을 모두 선택해 주세요",
@@ -1319,7 +1320,7 @@ const T = {
     ageOpts:["Under 19","19-24","25-29","30-34","35-39","40-44","45-49","50-54","55+"],
     genderOpts:["Female","Male","Other"],
     s2_title:"How would you describe your skin?", s2_sub:"Choose the one closest to yours",
-    skintypeOpts:["Oily (excess sebum, shine)","Dry (flaky, tight, rough)","Combination (oily T-zone, dry cheeks)","Sensitive (redness, irritation)","Normal (balanced)"],
+    skintypeOpts:["Oily (excess sebum, shine)","Dry (flaky, tight, rough)","Combination (oily T-zone, dry cheeks)","Sensitive (redness, irritation)","Normal (balanced)","I'm not sure"],
     s3_title:"Your main skin concerns", s3_sub:"Select all that apply",
     concernOpts:["Acne / Breakouts","Clogged pores / Blackheads","Dull, uneven tone","Pigmentation / Dark spots","Redness / Irritation","Fine lines / Aging","Loss of firmness","Dryness / Dehydration"],
     s4_title:"What do you want most?", s4_sub:"Select all that apply",
@@ -1343,7 +1344,7 @@ const T = {
     ageOpts:["19歳未満","19-24歳","25-29歳","30-34歳","35-39歳","40-44歳","45-49歳","50-54歳","55歳以上"],
     genderOpts:["女性","男性","その他"],
     s2_title:"ご自身の肌タイプは?", s2_sub:"最も近いものを1つお選びください",
-    skintypeOpts:["脂性 (皮脂多い、テカリ)","乾燥 (粉吹き、つっぱり、ザラつき)","混合 (Tゾーン脂性、頬乾燥)","敏感 (赤み、刺激)","普通 (バランス良好)"],
+    skintypeOpts:["脂性 (皮脂多い、テカリ)","乾燥 (粉吹き、つっぱり、ザラつき)","混合 (Tゾーン脂性、頬乾燥)","敏感 (赤み、刺激)","普通 (バランス良好)","わかりません"],
     s3_title:"主な肌の悩み", s3_sub:"当てはまるものをすべて選んでください",
     concernOpts:["ニキビ・吹き出物","毛穴の詰まり・黒ずみ","くすみ・色ムラ","シミ・色素沈着","赤み・刺激","小じわ・老化","ハリ不足","乾燥・水分不足"],
     s4_title:"最も望む結果", s4_sub:"当てはまるものをすべて選んでください",
@@ -1367,7 +1368,7 @@ const T = {
     ageOpts:["19歲以下","19-24歲","25-29歲","30-34歲","35-39歲","40-44歲","45-49歲","50-54歲","55歲以上"],
     genderOpts:["女性","男性","其他"],
     s2_title:"您認為自己的膚質?", s2_sub:"請選擇最接近的一項",
-    skintypeOpts:["油性 (皮脂多, 油光)","乾性 (起皮, 緊繃, 粗糙)","混合性 (T區油, 兩頰乾)","敏感性 (泛紅, 刺激)","中性 (平衡良好)"],
+    skintypeOpts:["油性 (皮脂多, 油光)","乾性 (起皮, 緊繃, 粗糙)","混合性 (T區油, 兩頰乾)","敏感性 (泛紅, 刺激)","中性 (平衡良好)","不確定"],
     s3_title:"主要肌膚問題", s3_sub:"請選擇所有適用項",
     concernOpts:["痘痘 / 暗瘡","毛孔堵塞 / 黑頭","暗沉 / 膚色不均","色素沉澱 / 暗斑","泛紅 / 刺激","細紋 / 老化","彈性不足","乾燥 / 缺水"],
     s4_title:"最希望的效果", s4_sub:"請選擇所有適用項",
@@ -1391,7 +1392,7 @@ const T = {
     ageOpts:["Moins de 19 ans","19-24","25-29","30-34","35-39","40-44","45-49","50-54","55+"],
     genderOpts:["Femme","Homme","Autre"],
     s2_title:"Comment décririez-vous votre peau?", s2_sub:"Choisissez celui qui correspond le mieux",
-    skintypeOpts:["Grasse (excès de sébum, brillance)","Sèche (squames, tiraillements)","Mixte (zone T grasse, joues sèches)","Sensible (rougeurs, irritations)","Normale (équilibrée)"],
+    skintypeOpts:["Grasse (excès de sébum, brillance)","Sèche (squames, tiraillements)","Mixte (zone T grasse, joues sèches)","Sensible (rougeurs, irritations)","Normale (équilibrée)","Je ne sais pas"],
     s3_title:"Vos principales préoccupations", s3_sub:"Sélectionnez tout ce qui s'applique",
     concernOpts:["Acné / Boutons","Pores obstrués / Points noirs","Teint terne, irrégulier","Pigmentation / Taches","Rougeurs / Irritation","Rides / Vieillissement","Manque de fermeté","Sécheresse / Déshydratation"],
     s4_title:"Ce que vous voulez le plus?", s4_sub:"Sélectionnez tout ce qui s'applique",
@@ -1415,7 +1416,7 @@ const T = {
     ageOpts:["Unter 19","19-24","25-29","30-34","35-39","40-44","45-49","50-54","55+"],
     genderOpts:["Weiblich","Männlich","Sonstige"],
     s2_title:"Wie würden Sie Ihre Haut beschreiben?", s2_sub:"Wählen Sie die passendste",
-    skintypeOpts:["Fettig (überschüssiger Talg, Glanz)","Trocken (Schuppen, Spannungsgefühl)","Mischhaut (T-Zone fettig, Wangen trocken)","Empfindlich (Rötungen, Reizungen)","Normal (ausgeglichen)"],
+    skintypeOpts:["Fettig (überschüssiger Talg, Glanz)","Trocken (Schuppen, Spannungsgefühl)","Mischhaut (T-Zone fettig, Wangen trocken)","Empfindlich (Rötungen, Reizungen)","Normal (ausgeglichen)","Weiß ich nicht"],
     s3_title:"Ihre Hauptanliegen", s3_sub:"Wählen Sie alle Zutreffenden",
     concernOpts:["Akne / Pickel","Verstopfte Poren / Mitesser","Fahler, ungleichmäßiger Teint","Pigmentierung / Flecken","Rötung / Reizung","Falten / Alterung","Verlust an Festigkeit","Trockenheit / Dehydrierung"],
     s4_title:"Was möchten Sie am meisten?", s4_sub:"Wählen Sie alle Zutreffenden",
@@ -1439,7 +1440,7 @@ const T = {
     ageOpts:["Menores de 19","19-24","25-29","30-34","35-39","40-44","45-49","50-54","55+"],
     genderOpts:["Femenino","Masculino","Otro"],
     s2_title:"¿Cómo describiría su piel?", s2_sub:"Elija el más cercano",
-    skintypeOpts:["Grasa (exceso de sebo, brillo)","Seca (descamación, tirantez)","Mixta (zona T grasa, mejillas secas)","Sensible (enrojecimiento, irritación)","Normal (equilibrada)"],
+    skintypeOpts:["Grasa (exceso de sebo, brillo)","Seca (descamación, tirantez)","Mixta (zona T grasa, mejillas secas)","Sensible (enrojecimiento, irritación)","Normal (equilibrada)","No lo sé"],
     s3_title:"Sus principales preocupaciones", s3_sub:"Seleccione todo lo aplicable",
     concernOpts:["Acné / Brotes","Poros obstruidos / Puntos negros","Tono apagado, desigual","Pigmentación / Manchas oscuras","Enrojecimiento / Irritación","Líneas finas / Envejecimiento","Pérdida de firmeza","Sequedad / Deshidratación"],
     s4_title:"¿Qué desea más?", s4_sub:"Seleccione todo lo aplicable",
@@ -1463,7 +1464,7 @@ const T = {
     ageOpts:["Meno di 19","19-24","25-29","30-34","35-39","40-44","45-49","50-54","55+"],
     genderOpts:["Femminile","Maschile","Altro"],
     s2_title:"Come descriverebbe la sua pelle?", s2_sub:"Scelga l'opzione più simile",
-    skintypeOpts:["Grassa (sebo in eccesso, lucidità)","Secca (desquamazione, sensazione di tiraggio)","Mista (zona T grassa, guance secche)","Sensibile (rossore, irritazione)","Normale (equilibrata)"],
+    skintypeOpts:["Grassa (sebo in eccesso, lucidità)","Secca (desquamazione, sensazione di tiraggio)","Mista (zona T grassa, guance secche)","Sensibile (rossore, irritazione)","Normale (equilibrata)","Non lo so"],
     s3_title:"Le sue principali preoccupazioni", s3_sub:"Selezioni tutte le opzioni pertinenti",
     concernOpts:["Acne / Imperfezioni","Pori ostruiti / Punti neri","Incarnato spento e irregolare","Iperpigmentazione / Macchie scure","Rossore / Irritazione","Rughe sottili / Invecchiamento","Perdita di tonicità","Secchezza / Disidratazione"],
     s4_title:"Cosa desidera di più?", s4_sub:"Selezioni tutte le opzioni pertinenti",
@@ -1487,7 +1488,7 @@ const T = {
     ageOpts:["أقل من 19","19-24","25-29","30-34","35-39","40-44","45-49","50-54","+55"],
     genderOpts:["أنثى","ذكر","أخرى"],
     s2_title:"كيف تصفين بشرتك؟", s2_sub:"اختاري الأقرب",
-    skintypeOpts:["دهنية (إفراز زائد، لمعان)","جافة (تقشر، شد، خشونة)","مختلطة (منطقة T دهنية، الخدود جافة)","حساسة (احمرار، تهيج)","عادية (متوازنة)"],
+    skintypeOpts:["دهنية (إفراز زائد، لمعان)","جافة (تقشر، شد، خشونة)","مختلطة (منطقة T دهنية، الخدود جافة)","حساسة (احمرار، تهيج)","عادية (متوازنة)","لست متأكدة"],
     s3_title:"المخاوف الرئيسية", s3_sub:"اختاري كل ما ينطبق",
     concernOpts:["حب الشباب","المسام المسدودة / الرؤوس السوداء","بشرة باهتة، غير موحدة","تصبغات / بقع داكنة","احمرار / تهيج","خطوط دقيقة / شيخوخة","فقدان النضارة","جفاف / نقص الترطيب"],
     s4_title:"ما الذي تريدينه أكثر؟", s4_sub:"اختاري كل ما ينطبق",
@@ -1511,7 +1512,7 @@ const T = {
     ageOpts:["מתחת ל-19","19-24","25-29","30-34","35-39","40-44","45-49","50-54","55+"],
     genderOpts:["נקבה","זכר","אחר"],
     s2_title:"איך תתארי את העור שלך?", s2_sub:"בחרי את הקרוב ביותר",
-    skintypeOpts:["שמן (חלב יתר, ברק)","יבש (קילופים, מתח)","מעורב (T שמן, לחיים יבשות)","רגיש (אדמומיות, גירוי)","רגיל (מאוזן)"],
+    skintypeOpts:["שמן (חלב יתר, ברק)","יבש (קילופים, מתח)","מעורב (T שמן, לחיים יבשות)","רגיש (אדמומיות, גירוי)","רגיל (מאוזן)","אני לא בטוחה"],
     s3_title:"החששות העיקריים", s3_sub:"בחרי כל מה שמתאים",
     concernOpts:["אקנה / פצעונים","נקבוביות סתומות / קומדונים","עור עמום, לא אחיד","פיגמנטציה / כתמים","אדמומיות / גירוי","קמטים דקים / הזדקנות","אובדן מוצקות","יובש / חוסר לחות"],
     s4_title:"מה הכי חשוב לך?", s4_sub:"בחרי כל מה שמתאים",
@@ -1635,7 +1636,7 @@ function renderSelfStep(){
         <div class="self-q-title">${lng.s2_title}</div>
         <div class="self-q-sub">${lng.s2_sub}</div>
         <div class="self-opt-wrap" style="flex-direction:column;align-items:stretch">
-          ${lng.skintypeOpts.map((s,i)=>`<button class="self-opt-btn ${selfData.skintype===i?'sel':''}" onclick="selfPickSkintype(${i})" style="text-align:left">${s}</button>`).join("")}
+          ${lng.skintypeOpts.map((s,i)=>`<button class="self-opt-btn ${i===lng.skintypeOpts.length-1?'self-opt-dk':''} ${selfData.skintype===i?'sel':''}" onclick="selfPickSkintype(${i})" style="text-align:left">${s}</button>`).join("")}
         </div>
       </div>
     `;
@@ -2161,6 +2162,7 @@ async function saveSelfCheck(){
   document.getElementById("self-case-id-name").textContent = (selfData.name || "") + (selfData.email ? " · " + selfData.email : "");
 
   const skintypeMap = selfData.skintype !== null ? T.ko.skintypeOpts[selfData.skintype] : "";
+  const skintypeDk = selfData.skintype !== null && selfData.skintype === T.ko.skintypeOpts.length - 1;
   const concernsMap = selfData.concerns.map(i => T.ko.concernOpts[i]).join("|");
   const goalsMap = selfData.goals.map(i => T.ko.goalOpts[i]).join("|");
   let ageMap = "";
@@ -2189,7 +2191,7 @@ async function saveSelfCheck(){
     client_skintype: skintypeMap,
     client_concerns: concernsMap,
     client_goals: goalsMap,
-    client_memo: selfData.memo + (selfData.residence ? "\n[거주지: " + selfData.residence + "]" : "") + "\n[자가체크 언어: " + selfLang + "]",
+    client_memo: selfData.memo + (skintypeDk ? "\n[피부타입: 고객이 모르겠다고 함 — 테라피스트 확인 필요]" : "") + (selfData.residence ? "\n[거주지: " + selfData.residence + "]" : "") + "\n[자가체크 언어: " + selfLang + "]",
     program: selfData.program || "",
     source: selfData.source || "",
     tp_skintype: "",

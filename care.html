@@ -1669,7 +1669,7 @@ function renderSelfStep(){
       <div class="self-card">
         <div class="self-q-title" style="font-size:18px">How did you hear about us? <span style="font-size:13px;color:var(--muted)">방문 경로</span></div>
         <div class="self-opt-wrap">
-          ${[["Instagram","Instagram"],["YouTube","YouTube"],["Google","Google (Search / Maps)"],["Naver","Naver 네이버"],["Klook","Klook 클룩"],["KKday","KKday"],["Trazy","Trazy"],["Website","Official Website"],["Friend","Friend / Word of mouth"],["Guide","Tour guide / Travel agency"],["Hotel","Hotel / Guesthouse"],["Walk-in","Walk-in / Passing by"],["Blog","Blog / Article"],["Other","Other"]].map(srcOpt=>`<button class="self-opt-btn ${selfData.source===srcOpt[0]?'sel':''}" onclick="selfPickSource('${srcOpt[0]}')">${srcOpt[1]}</button>`).join("")}
+          ${[["Instagram","Instagram"],["YouTube","YouTube"],["Google","Google (Search / Maps)"],["ChatGPT","ChatGPT / AI"],["Naver","Naver 네이버"],["Klook","Klook 클룩"],["KKday","KKday"],["Trazy","Trazy"],["Website","Official Website"],["Friend","Friend / Word of mouth"],["Guide","Tour guide / Travel agency"],["Hotel","Hotel / Guesthouse"],["Walk-in","Walk-in / Passing by"],["Blog","Blog / Article"],["Other","Other"]].map(srcOpt=>`<button class="self-opt-btn ${selfData.source===srcOpt[0]?'sel':''}" onclick="selfPickSource('${srcOpt[0]}')">${srcOpt[1]}</button>`).join("")}
         </div>
       </div>
       <div class="self-card">
